@@ -21,11 +21,11 @@ class Metric(object):
 
     def add_point(self, value):
         """ Add a point to the given metric. """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def flush(self, timestamp, interval):
         """ Flush all metrics up to the given timestamp. """
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class Set(Metric):
@@ -149,7 +149,7 @@ class Histogram(Metric):
         length = len(self.samples)
         self.samples.sort()
         for p in self.percentiles:
-            val = self.samples[int(round(p * length - 1))]
+            val = self.samples[round(p * length - 1)]
             name = "%s.%spercentile" % (self.name, int(p * 100))
             metrics.append((timestamp, val, name, self.tags, self.host, MetricType.Gauge, interval))
         return metrics
@@ -175,7 +175,7 @@ class MetricsAggregator(object):
 
     def __init__(self, roll_up_interval=10):
         self._lock = threading.RLock()
-        self._metrics = defaultdict(lambda: {})
+        self._metrics = defaultdict(dict)
         self._roll_up_interval = roll_up_interval
 
     def add_point(self, metric, tags, timestamp, value, metric_class, sample_rate=1, host=None):
