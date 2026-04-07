@@ -1,5 +1,9 @@
 import random
-from typing import List, Optional, cast
+import sys
+
+if sys.version_info[:2] >= (3, 5):
+    from typing import List, Optional, cast  # noqa: F401
+
 
 from datadog.dogstatsd.metric_types import MetricType
 from datadog.dogstatsd.metrics import MetricAggregator

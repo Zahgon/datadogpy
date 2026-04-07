@@ -19,7 +19,9 @@ import threading
 import time
 from threading import Lock, RLock
 import weakref
-from typing import TYPE_CHECKING
+
+if sys.version_info[:2] >= (3, 5):
+    from typing import TYPE_CHECKING  # noqa: F401
 
 try:
     import queue
