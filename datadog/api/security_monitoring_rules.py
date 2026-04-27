@@ -42,7 +42,7 @@ class SecurityMonitoringRule(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(SecurityMonitoringRule, cls).get_all(**params)
+        pass
 
     @classmethod
     def get(cls, rule_id, **params):  # type: ignore[override]
@@ -98,4 +98,4 @@ class SecurityMonitoringRule(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(SecurityMonitoringRule, cls).delete(rule_id, **params)
+        pass

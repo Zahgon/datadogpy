@@ -147,7 +147,7 @@ def get_pkg_version():
 
     Deprecated: use `datadog.__version__` directly instead
     """
-    return __version__
+    pass
 
 
 def get_version():
@@ -157,4 +157,4 @@ def get_version():
 
     Deprecated: use `datadog.__version__` directly instead
     """
-    return __version__
+    pass

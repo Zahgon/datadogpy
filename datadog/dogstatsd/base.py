@@ -121,13 +121,11 @@ class TagList(BaseListClass):
 
     def insert(self, index, value):  # noqa: F811
         # type: (SupportsIndex, str) -> None
-        super(TagList, self).insert(index, value)
-        self._notify()
+        pass
 
     def remove(self, value):  # noqa: F811
         # type: (str) -> None
-        super(TagList, self).remove(value)
-        self._notify()
+        pass
 
     def pop(self, index=-1):  # noqa: F811
         # type: (SupportsIndex) -> str
@@ -147,8 +145,7 @@ class TagList(BaseListClass):
 
     def reverse(self):
         # type: () -> None
-        super(TagList, self).reverse()
-        self._notify()
+        pass
 
 
 # Logging
@@ -224,8 +221,7 @@ def pre_fork():
 
     If SUPPORTS_FORKING is true, this will be called automatically before os.fork().
     """
-    for c in _instances:
-        c.pre_fork()
+    pass
 
 
 def post_fork_parent():
@@ -234,14 +230,12 @@ def post_fork_parent():
 
     If SUPPORTS_FORKING is true, this will be called automatically after os.fork().
     """
-    for c in _instances:
-        c.post_fork_parent()
+    pass
 
 
 def post_fork_child():
     # type: () -> None
-    for c in _instances:
-        c.post_fork_child()
+    pass
 
 
 if SUPPORTS_FORKING:
@@ -621,13 +615,12 @@ class DogStatsd(object):
     @property
     def socket_path(self):
         # type: () -> Optional[Text]
-        return self._socket_path
+        pass
 
     @socket_path.setter
     def socket_path(self, path):
         # type: (Optional[Text]) -> None
-        with self._socket_lock:
-            self._socket_path = path
+        pass
 
     @property
     def socket(self):
@@ -662,20 +655,12 @@ class DogStatsd(object):
     @property
     def telemetry_socket(self):
         # type: () -> Optional[_Socket]
-        return self._telemetry_socket
+        pass
 
     @telemetry_socket.setter
     def telemetry_socket(self, t_socket):
         # type: (Optional[_Socket]) -> None
-        self._telemetry_socket = t_socket
-        self._telemetry_socket_kind = None  # type: Optional[int]
-        if t_socket:
-            try:
-                self._telemetry_socket_kind = t_socket.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE)
-                return
-            except AttributeError:  # _telemetry_socket can't have a kind if it doesn't have sockopts
-                log.info("Unexpected telemetry socket provided with no support for getsockopt")
-        self._telemetry_socket_kind = None
+        pass
 
     def enable_background_sender(self, sender_queue_size=0, sender_queue_timeout=0):
         # type: (int, Optional[float]) -> None
@@ -699,18 +684,7 @@ class DogStatsd(object):
             Default: 0 (no wait).
         :type sender_queue_timeout: float, optional
         """
-
-        with self._config_lock:
-            self._sender_enabled = True
-            self._sender_queue_size = sender_queue_size
-            if sender_queue_timeout is None:
-                self._queue_blocking = True
-                self._queue_timeout = None
-            else:
-                self._queue_blocking = sender_queue_timeout > 0
-                self._queue_timeout = max(0, sender_queue_timeout)
-
-            self._start_sender_thread()
+        pass
 
     def disable_background_sender(self):
         # type: () -> None
@@ -718,17 +692,15 @@ class DogStatsd(object):
 
         This call will block until all previously queued payloads are sent.
         """
-        with self._config_lock:
-            self._sender_enabled = False
-            self._stop_sender_thread()
+        pass
 
     def disable_telemetry(self):
         # type: () -> None
-        self._telemetry = False
+        pass
 
     def enable_telemetry(self):
         # type: () -> None
-        self._telemetry = True
+        pass
 
     # Note: Invocations of this method should be thread-safe
     def _start_flush_thread(self):
@@ -751,12 +723,7 @@ class DogStatsd(object):
 
         def _flush_thread_loop(self, flush_interval):
             # type: (DogStatsd, float) -> None
-            while not self._flush_thread_stop.is_set():
-                time.sleep(flush_interval)
-                if not self._disable_aggregation:
-                    self.flush_aggregated_metrics()
-                if not self._disable_buffering:
-                    self.flush_buffered_metrics()
+            pass
         self._flush_thread = threading.Thread(
             name="{}_flush_thread".format(self.__class__.__name__),
             target=_flush_thread_loop,
@@ -805,29 +772,12 @@ class DogStatsd(object):
     @property
     def disable_buffering(self):
         # type: () -> bool
-        with self._config_lock:
-            return self._disable_buffering
+        pass
 
     @disable_buffering.setter
     def disable_buffering(self, is_disabled):
         # type: (bool) -> None
-        with self._config_lock:
-            # If the toggle didn't change anything, this method is a noop
-            if self._disable_buffering == is_disabled:
-                return
-
-            self._disable_buffering = is_disabled
-
-            # If buffering (and aggregation) has been disabled, flush and kill the background thread
-            # otherwise start up the flushing thread and enable the buffering.
-            if is_disabled:
-                self._send = self._send_to_server
-                if self._disable_aggregation and self.disable_buffering:
-                    self._stop_flush_thread()
-                log.debug("Statsd buffering is disabled")
-            else:
-                self._send = self._send_to_buffer
-                self._start_flush_thread()
+        pass
 
     def disable_aggregation(self):
         # type: () -> None
@@ -917,10 +867,7 @@ class DogStatsd(object):
         If set to zero, never wait if operation can not be completed immediately. If set to None, wait forever.
         This option does not affect hostname resolution when using UDP.
         """
-        with self._socket_lock:
-            self.socket_timeout = timeout
-            if self.socket:
-                self.socket.settimeout(timeout)
+        pass
 
     @classmethod
     def _ensure_min_send_buffer_size(cls, sock, min_size=MIN_SEND_BUFFER_SIZE):
@@ -1029,13 +976,7 @@ class DogStatsd(object):
         Note: This method must be called after a matching open_buffer()
         invocation.
         """
-        try:
-            self.flush_buffered_metrics()
-        finally:
-            if self._disable_buffering:
-                self._send = self._send_to_server
-
-            self._config_lock.release()
+        pass
 
     def _reset_buffer(self):
         # type: () -> None
@@ -1095,10 +1036,7 @@ class DogStatsd(object):
         >>> statsd.gauge("users.online", 123)
         >>> statsd.gauge("active.connections", 1001, tags=["protocol:http"])
         """
-        if self._disable_aggregation:
-            self._report(metric, "g", value, tags, sample_rate, cardinality=cardinality)
-        else:
-            self.aggregator.gauge(metric, value, tags, sample_rate, cardinality=cardinality)
+        pass
 
     # Minimum Datadog Agent version: 7.40.0
     def gauge_with_timestamp(
@@ -1119,10 +1057,7 @@ class DogStatsd(object):
         >>> statsd.gauge("users.online", 123, 1713804588)
         >>> statsd.gauge("active.connections", 1001, 1713804588, tags=["protocol:http"])
         """
-        if self._disable_aggregation:
-            self._report(metric, "g", value, tags, sample_rate, timestamp, cardinality=cardinality)
-        else:
-            self.aggregator.gauge(metric, value, tags, sample_rate, timestamp, cardinality=cardinality)
+        pass
 
     def count(
         self,
@@ -1138,10 +1073,7 @@ class DogStatsd(object):
 
         >>> statsd.count("page.views", 123)
         """
-        if self._disable_aggregation:
-            self._report(metric, "c", value, tags, sample_rate, cardinality=cardinality)
-        else:
-            self.aggregator.count(metric, value, tags, sample_rate, cardinality=cardinality)
+        pass
 
     # Minimum Datadog Agent version: 7.40.0
     def count_with_timestamp(
@@ -1161,10 +1093,7 @@ class DogStatsd(object):
 
         >>> statsd.count("files.transferred", 124, timestamp=1713804588)
         """
-        if self._disable_aggregation:
-            self._report(metric, "c", value, tags, sample_rate, timestamp, cardinality=cardinality)
-        else:
-            self.aggregator.count(metric, value, tags, sample_rate, timestamp, cardinality=cardinality)
+        pass
 
     def increment(
         self,
@@ -1181,10 +1110,7 @@ class DogStatsd(object):
         >>> statsd.increment("page.views")
         >>> statsd.increment("files.transferred", 124)
         """
-        if self._disable_aggregation:
-            self._report(metric, "c", value, tags, sample_rate, cardinality=cardinality)
-        else:
-            self.aggregator.count(metric, value, tags, sample_rate, cardinality=cardinality)
+        pass
 
     def decrement(
         self,
@@ -1201,11 +1127,7 @@ class DogStatsd(object):
         >>> statsd.decrement("files.remaining")
         >>> statsd.decrement("active.connections", 2)
         """
-        metric_value = -value if value else value
-        if self._disable_aggregation:
-            self._report(metric, "c", metric_value, tags, sample_rate, cardinality=cardinality)
-        else:
-            self.aggregator.count(metric, metric_value, tags, sample_rate, cardinality=cardinality)
+        pass
 
     def histogram(
         self,
@@ -1221,10 +1143,7 @@ class DogStatsd(object):
         >>> statsd.histogram("uploaded.file.size", 1445)
         >>> statsd.histogram("album.photo.count", 26, tags=["gender:female"])
         """
-        if not self._disable_aggregation and self.aggregator.max_samples_per_context != 0:
-            self.aggregator.histogram(metric, value, tags, sample_rate, cardinality=cardinality)
-        else:
-            self._report(metric, "h", value, tags, sample_rate, cardinality=cardinality)
+        pass
 
     def distribution(
         self,
@@ -1240,10 +1159,7 @@ class DogStatsd(object):
         >>> statsd.distribution("uploaded.file.size", 1445)
         >>> statsd.distribution("album.photo.count", 26, tags=["gender:female"])
         """
-        if not self._disable_aggregation and self.aggregator.max_samples_per_context != 0:
-            self.aggregator.distribution(metric, value, tags, sample_rate, cardinality=cardinality)
-        else:
-            self._report(metric, "d", value, tags, sample_rate, cardinality=cardinality)
+        pass
 
     def timing(
         self,
@@ -1339,10 +1255,7 @@ class DogStatsd(object):
 
         >>> statsd.set("visitors.uniques", 999)
         """
-        if self._disable_aggregation:
-            self._report(metric, "s", value, tags, sample_rate, cardinality=cardinality)
-        else:
-            self.aggregator.set(metric, value, tags, sample_rate, cardinality=cardinality)
+        pass
 
     def close_socket(self):
         # type: () -> None
@@ -1462,12 +1375,12 @@ class DogStatsd(object):
     @property
     def packets_dropped(self):
         # type: () -> int
-        return self.packets_dropped_queue + self.packets_dropped_writer
+        pass
 
     @property
     def bytes_dropped(self):
         # type: () -> int
-        return self.bytes_dropped_queue + self.bytes_dropped_writer
+        pass
 
     def _flush_telemetry(self):
         # type: () -> str
@@ -1607,20 +1520,11 @@ class DogStatsd(object):
 
     def _send_to_buffer(self, packet):
         # type: (str) -> None
-        with self._buffer_lock:
-            if self._should_flush(len(packet)):
-                self.flush_buffered_metrics()
-
-            self._buffer.append(packet)
-            # Update the current buffer length, including line break to anticipate
-            # the final packet size
-            self._current_buffer_total_size += len(packet) + 1
+        pass
 
     def _should_flush(self, length_to_be_added):
         # type: (int) -> bool
-        if self._current_buffer_total_size + length_to_be_added + 1 > self._max_payload_size:
-            return True
-        return False
+        pass
 
     @staticmethod
     def _escape_event_content(string):
@@ -1630,7 +1534,7 @@ class DogStatsd(object):
     @staticmethod
     def _escape_service_check_message(string):
         # type: (str) -> str
-        return string.replace("\n", "\\n").replace("m:", "m\\:")
+        pass
 
     def event(
         self,
@@ -1725,61 +1629,27 @@ class DogStatsd(object):
 
         >>> statsd.service_check("my_service.check_name", DogStatsd.WARNING)
         """
-        message = DogStatsd._escape_service_check_message(message) if message is not None else ""
-
-        string = u"_sc|{0}|{1}".format(check_name, status)
-
-        # Append all client level tags to every status check
-        tags = self._add_constant_tags(tags)
-
-        if cardinality is None:
-            cardinality = self.cardinality
-
-        validate_cardinality(cardinality)
-
-        if timestamp:
-            string = u"{0}|d:{1}".format(string, timestamp)
-        if hostname:
-            string = u"{0}|h:{1}".format(string, hostname)
-        if tags:
-            string = u"{0}|#{1}".format(string, ",".join(tags))
-        if message:
-            string = u"{0}|m:{1}".format(string, message)
-        if self._container_id:
-            string = u"{0}|c:{1}".format(string, self._container_id)
-        if cardinality:
-            string = u"{0}|card:{1}".format(string, cardinality)
-
-        if self._telemetry:
-            self.service_checks_count += 1
-
-        self._send(string)
+        pass
 
     @staticmethod
     def _normalize_and_join_tags(tags):
         # type: (List[str]) -> str
         """Normalize a tag list and join into a comma-separated string."""
-        if tags:
-            return ",".join(normalize_tags(tags))
-
-        return ""
+        pass
 
     def _rebuild_constant_tags_str(self):
         # type: () -> None
-        with self._config_lock:
-            self._constant_tags_str = self._normalize_and_join_tags(self._constant_tags)
+        pass
 
     @property
     def constant_tags(self):
         # type: () -> TagList
-        return self._constant_tags
+        pass
 
     @constant_tags.setter
     def constant_tags(self, value):
         # type: (Union[TagList, List[str]]) -> None
-        with self._config_lock:
-            self._constant_tags = TagList(value or [], on_change=self._rebuild_constant_tags_str)
-            self._rebuild_constant_tags_str()
+        pass
 
     def _add_constant_tags(self, tags):
         # type: (Optional[List[str]]) -> Optional[List[str]]
@@ -1799,12 +1669,7 @@ class DogStatsd(object):
         as dd.internal.entity_id is prioritized over the container field for backward compatibility.
         We try to fill the container field automatically unless DD_ORIGIN_DETECTION_ENABLED is explicitly set to false.
         """
-        if not origin_detection_enabled or container_id is not None:
-            # origin detection is explicitly disabled
-            # or a user-defined container ID was provided
-            return False
-        value = os.environ.get(ORIGIN_DETECTION_ENABLED, "")
-        return value.lower() not in {"no", "false", "0", "n", "off"}
+        pass
 
     def _set_container_id(self, container_id, origin_detection_enabled):
         # type: (Optional[Text], bool) -> None
@@ -1812,78 +1677,27 @@ class DogStatsd(object):
         Initializes the container ID.
         It can either be provided by the user or read from cgroups.
         """
-        if container_id:
-            self._container_id = container_id
-            return
-        if origin_detection_enabled:
-            try:
-                reader = Cgroup()
-                self._container_id = reader.container_id
-            except Exception as e:
-                log.debug("Couldn't get container ID: %s", str(e))
-                self._container_id = None
+        pass
 
     def _start_sender_thread(self):
         # type: () -> None
-        if not self._sender_enabled or self._forking:
-            return
-
-        if self._queue is not None:
-            return
-
-        self._queue = queue.Queue(self._sender_queue_size)
-
-        log.debug("Starting background sender thread")
-        self._sender_thread = threading.Thread(
-            name="{}_sender_thread".format(self.__class__.__name__),
-            target=self._sender_main_loop,
-            args=(self._queue,)
-        )
-        self._sender_thread.daemon = True
-        self._sender_thread.start()
+        pass
 
     def _stop_sender_thread(self):
         # type: () -> None
         # Lock ensures that nothing gets added to the queue after we disable it.
-        with self._buffer_lock:
-            if not self._queue:
-                return
-            self._queue.put(Stop)
-            self._queue = None
-
-        if self._sender_thread is not None:
-            self._sender_thread.join()
-        self._sender_thread = None
+        pass
 
     def _sender_main_loop(self, queue):
         # type: (queue.Queue[Union[str, object]]) -> None
-        while True:
-            item = queue.get()
-            if item is Stop:
-                queue.task_done()
-                return
-
-            # next line has type ignore because the type checker cannot
-            # know that 'if item is Stop' is the only case where item is
-            # of object type.
-            self._xmit_packet_with_telemetry(item)  # type: ignore[arg-type]  # noqa: F821
-            queue.task_done()
+        pass
 
     def wait_for_pending(self):
         # type: () -> None
         """
         Flush the buffer and wait for all queued payloads to be written to the server.
         """
-
-        self.flush_buffered_metrics()
-
-        # Avoid race with disable_background_sender. We don't need a
-        # lock, just copy the value so it doesn't change between the
-        # check and join later.
-        queue = self._queue
-
-        if queue is not None:
-            queue.join()
+        pass
 
     def pre_fork(self):
         # type: () -> None
@@ -1895,46 +1709,17 @@ class DogStatsd(object):
         state is restored by calling post_fork_parent() or
         post_fork_child().
         """
-
-        # Hold the config lock across fork. This will make sure that
-        # we don't fork in the middle of the concurrent modification
-        # of the client's settings. Data protected by other locks may
-        # be left in inconsistent state in the child process, which we
-        # will clean up in post_fork_child.
-
-        self._config_lock.acquire()
-        self._stop_flush_thread()
-        self._stop_sender_thread()
+        pass
 
     def post_fork_parent(self):
         # type: () -> None
         """Restore the client state after a fork in the parent process."""
-        self._start_flush_thread()
-        self._start_sender_thread()
-        self._config_lock.release()
+        pass
 
     def post_fork_child(self):
         # type: () -> None
         """Restore the client state after a fork in the child process."""
-        self._config_lock.release()
-
-        # Discard the locks that could have been locked at the time
-        # when we forked. This may cause inconsistent internal state,
-        # which we will fix in the next steps.
-        self._socket_lock = Lock()
-        self._buffer_lock = RLock()
-
-        # Reset the buffer so we don't send metrics from the parent
-        # process. Also makes sure buffer properties are consistent.
-        self._reset_buffer()
-        # Execute the socket_path setter to reconcile transport and
-        # payload size properties in respect to socket_path value.
-        self.socket_path = self.socket_path
-        self.close_socket()
-
-        with self._config_lock:
-            self._start_flush_thread()
-            self._start_sender_thread()
+        pass
 
     def stop(self):
         # type: () -> None
@@ -1944,13 +1729,7 @@ class DogStatsd(object):
 
         Client remains usable after this method, but sending metrics may block if socket_timeout is enabled.
         """
-
-        self.disable_background_sender()
-        self._disable_buffering = True
-        self._disable_aggregation = True
-        self.flush_aggregated_metrics()
-        self.flush_buffered_metrics()
-        self.close_socket()
+        pass
 
 
 statsd = DogStatsd()

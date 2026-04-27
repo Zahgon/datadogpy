@@ -58,7 +58,7 @@ class SecurityMonitoringSignal(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(SecurityMonitoringSignal, cls).get_all(**params)
+        pass
 
     @classmethod
     def change_triage_state(cls, signal_id, state, **params):
@@ -75,14 +75,4 @@ class SecurityMonitoringSignal(
 
         :returns: Dictionary representing the API's JSON response
         """
-        body = {
-            "data": {
-                "attributes": {
-                    "state": state,
-                },
-                "id": signal_id,
-                "type": "signal_metadata",
-            }
-        }
-
-        return cls._trigger_class_action("PATCH", "state", id=signal_id, **body)
+        pass

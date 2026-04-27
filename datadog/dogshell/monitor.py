@@ -171,321 +171,69 @@ class MonitorClient(object):
     @classmethod
     def _post(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        options = None
-        if args.options is not None:
-            options = json.loads(args.options)
-
-        if args.tags:
-            tags = sorted({t.strip() for t in args.tags.split(",") if t.strip()})
-        else:
-            tags = None
-
-        if args.restricted_roles:
-            restricted_roles = sorted({rr.strip() for rr in args.restricted_roles.split(",") if rr.strip()})
-        else:
-            restricted_roles = None
-
-        body = {
-            "type": args.type,
-            "query": args.query,
-            "name": args.name,
-            "message": args.message,
-            "options": options
-        }
-        if tags:
-            body["tags"] = tags
-        if restricted_roles:
-            body["restricted_roles"] = restricted_roles
-        if args.priority:
-            body["priority"] = args.priority
-
-        res = api.Monitor.create(**body)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _file_post(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        monitor = json.load(args.file)
-        body = {
-            "type": monitor["type"],
-            "query": monitor["query"],
-            "name": monitor["name"],
-            "message": monitor["message"],
-            "options": monitor["options"]
-        }
-        restricted_roles = monitor.get("restricted_roles", None)
-        if restricted_roles:
-            body["restricted_roles"] = restricted_roles
-        tags = monitor.get("tags", None)
-        if tags:
-            body["tags"] = tags
-        priority = monitor.get("priority", None)
-        if priority:
-            body["priority"] = priority
-
-        res = api.Monitor.create(**body)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _update(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-
-        to_update = {}
-        if args.type:
-            if args.type_opt:
-                msg = "Duplicate arguments for `type`. Using optional value --type"
-                print_err("WARNING: {}".format(msg))
-            else:
-                to_update["type"] = args.type
-            msg = "[DEPRECATION] `type` is no longer required to `update` and may be omitted"
-            print_err("WARNING: {}".format(msg))
-        if args.query:
-            if args.query_opt:
-                msg = "Duplicate arguments for `query`. Using optional value --query"
-                print_err("WARNING: {}".format(msg))
-            else:
-                to_update["query"] = args.query
-            msg = "[DEPRECATION] `query` is no longer required to `update` and may be omitted"
-            print_err("WARNING: {}".format(msg))
-        if args.name:
-            to_update["name"] = args.name
-        if args.message:
-            to_update["message"] = args.message
-        if args.type_opt:
-            to_update["type"] = args.type_opt
-        if args.query_opt:
-            to_update["query"] = args.query_opt
-        if args.restricted_roles is not None:
-            if args.restricted_roles == "":
-                to_update["restricted_roles"] = None
-            else:
-                to_update["restricted_roles"] = sorted(
-                    {rr.strip() for rr in args.restricted_roles.split(",") if rr.strip()})
-        if args.tags:
-            to_update["tags"] = sorted({t.strip() for t in args.tags.split(",") if t.strip()})
-        if args.priority:
-            to_update["priority"] = args.priority
-
-        if args.options is not None:
-            to_update["options"] = json.loads(args.options)
-
-        res = api.Monitor.update(args.monitor_id, **to_update)
-
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _file_update(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        monitor = json.load(args.file)
-        body = {
-            "type": monitor["type"],
-            "query": monitor["query"],
-            "name": monitor["name"],
-            "message": monitor["message"],
-            "options": monitor["options"]
-        }
-        # Default value is False to defferentiate between explicit None and not set
-        restricted_roles = monitor.get("restricted_roles", False)
-        if restricted_roles is not False:
-            body["restricted_roles"] = restricted_roles
-        tags = monitor.get("tags", None)
-        if tags:
-            body["tags"] = tags
-        priority = monitor.get("priority", None)
-        if priority:
-            body["priority"] = priority
-
-        res = api.Monitor.update(monitor["id"], **body)
-
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Monitor.get(args.monitor_id)
-        report_warnings(res)
-        report_errors(res)
-
-        if args.string_ids:
-            res["id"] = str(res["id"])
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show_all(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-
-        res = api.Monitor.get_all(
-            group_states=args.group_states, name=args.name, tags=args.tags, monitor_tags=args.monitor_tags
-        )
-        report_warnings(res)
-        report_errors(res)
-
-        if args.string_ids:
-            for d in res:
-                d["id"] = str(d["id"])
-
-        if format == "pretty":
-            print(pretty_json(res))
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            for d in res:
-                print(
-                    "\t".join(
-                        [
-                            (str(d["id"])),
-                            (cls._escape(d["message"])),
-                            (cls._escape(d["name"])),
-                            (str(d["options"])),
-                            (str(d["org_id"])),
-                            (d["query"]),
-                            (d["type"]),
-                        ]
-                    )
-                )
+        pass
 
     @classmethod
     def _delete(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        # TODO CHECK
-        res = api.Monitor.delete(args.monitor_id)
-        if res is not None:
-            report_warnings(res)
-            report_errors(res)
+        pass
 
     @classmethod
     def _escape(cls, s):
         # type: (str) -> str
-        return s.replace("\r", "\\r").replace("\n", "\\n").replace("\t", "\\t")
+        pass
 
     @classmethod
     def _mute_all(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Monitor.mute_all()
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _unmute_all(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        res = api.Monitor.unmute_all()
-        if res is not None:
-            report_warnings(res)
-            report_errors(res)
+        pass
 
     @classmethod
     def _mute(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Monitor.mute(args.monitor_id, scope=args.scope, end=args.end)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _unmute(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Monitor.unmute(args.monitor_id, scope=args.scope, all_scopes=args.all_scopes)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _can_delete(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        monitor_ids = [i.strip() for i in args.monitor_ids.split(",") if i.strip()]
-        res = api.Monitor.can_delete(monitor_ids=monitor_ids)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _validate(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        options = None
-        if args.options is not None:
-            options = json.loads(args.options)
-
-        if args.tags:
-            tags = sorted({t.strip() for t in args.tags.split(",") if t.strip()})
-        else:
-            tags = None
-
-        if args.restricted_roles:
-            restricted_roles = sorted({rr.strip() for rr in args.restricted_roles.split(",") if rr.strip()})
-        else:
-            restricted_roles = None
-
-        res = api.Monitor.validate(
-            type=args.type,
-            query=args.query,
-            name=args.name,
-            message=args.message,
-            tags=tags,
-            restricted_roles=restricted_roles,
-            options=options
-        )
-        # report_warnings(res)
-        # report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass

@@ -47,29 +47,4 @@ class MetricClient(object):
         """
         Post a metric.
         """
-        # Format parameters
-        api._timeout = args.timeout
-
-        host = None if args.no_host else args.host
-
-        if args.tags:
-            tags = sorted({t.strip() for t in args.tags.split(",") if t})
-        else:
-            tags = None
-
-        # Submit metric
-        res = api.Metric.send(
-            metric=args.name, points=args.value, host=host, device=args.device, tags=tags, metric_type=args.type
-        )
-
-        # Report
-        res = defaultdict(list, res)
-
-        if args.localhostname:
-            # Warn about`--localhostname` command line flag deprecation
-            res["warnings"].append(
-                u"`--localhostname` command line flag is deprecated, made default when no `--host` "
-                u"is specified. See the `--host` option for more information."
-            )
-        report_warnings(res)
-        report_errors(res)
+        pass

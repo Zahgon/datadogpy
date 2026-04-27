@@ -41,25 +41,9 @@ class HostClient(object):
     @classmethod
     def _mute(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Host.mute(args.host_name, end=args.end, message=args.message, override=args.override)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _unmute(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Host.unmute(args.host_name)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass

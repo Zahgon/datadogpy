@@ -41,13 +41,4 @@ class User(
 
         :returns: Dictionary representing the API's JSON response
         """
-        print("[DEPRECATION] User.invite() is deprecated. Use `create` instead.")
-
-        if not isinstance(emails, list):
-            emails = [emails]
-
-        body = {
-            "emails": emails,
-        }
-
-        return super(User, cls)._trigger_action("POST", "/invite_users", **body)
+        pass

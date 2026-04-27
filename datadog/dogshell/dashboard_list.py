@@ -142,213 +142,64 @@ class DashboardListClient(object):
     @classmethod
     def _post(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        name = args.name
-
-        res = api.DashboardList.create(name=name)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _update(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-        name = args.name
-
-        res = api.DashboardList.update(dashboard_list_id, name=name)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-
-        res = api.DashboardList.get(dashboard_list_id)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show_all(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-
-        res = api.DashboardList.get_all()
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _delete(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-
-        res = api.DashboardList.delete(dashboard_list_id)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show_dashboards(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-
-        res = api.DashboardList.get_items(dashboard_list_id)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show_dashboards_v2(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-
-        res = api.DashboardList.v2.get_items(dashboard_list_id)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _add_dashboards(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-        dashboards = json.loads(args.dashboards)
-
-        res = api.DashboardList.add_items(dashboard_list_id, dashboards=dashboards)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _add_dashboards_v2(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-        dashboards = json.loads(args.dashboards)
-
-        res = api.DashboardList.v2.add_items(dashboard_list_id, dashboards=dashboards)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _update_dashboards(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-        dashboards = json.loads(args.dashboards)
-
-        res = api.DashboardList.update_items(dashboard_list_id, dashboards=dashboards)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _update_dashboards_v2(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-        dashboards = json.loads(args.dashboards)
-
-        res = api.DashboardList.v2.update_items(dashboard_list_id, dashboards=dashboards)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _delete_dashboards(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-        dashboards = json.loads(args.dashboards)
-
-        res = api.DashboardList.delete_items(dashboard_list_id, dashboards=dashboards)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _delete_dashboards_v2(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        dashboard_list_id = args.dashboard_list_id
-        dashboards = json.loads(args.dashboards)
-
-        res = api.DashboardList.v2.delete_items(dashboard_list_id, dashboards=dashboards)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass

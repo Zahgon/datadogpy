@@ -35,7 +35,7 @@ class Host(ActionAPIResource):
         :returns: Dictionary representing the API's JSON response
 
         """
-        return super(Host, cls)._trigger_class_action("POST", "mute", host_name, **body)
+        pass
 
     @classmethod
     def unmute(cls, host_name):
@@ -49,7 +49,7 @@ class Host(ActionAPIResource):
         :returns: Dictionary representing the API's JSON response
 
         """
-        return super(Host, cls)._trigger_class_action("POST", "unmute", host_name)
+        pass
 
 
 class Hosts(ActionAPIResource, SearchableAPIResource, ListableAPIResource):
@@ -84,7 +84,7 @@ class Hosts(ActionAPIResource, SearchableAPIResource, ListableAPIResource):
         :returns: Dictionary representing the API's JSOn response
 
         """
-        return super(Hosts, cls)._search(**params)
+        pass
 
     @classmethod
     def totals(cls, **params):
@@ -97,7 +97,7 @@ class Hosts(ActionAPIResource, SearchableAPIResource, ListableAPIResource):
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Hosts, cls)._trigger_class_action("GET", "totals", **params)
+        pass
 
     @classmethod
     def get_all(cls, **params):
@@ -134,9 +134,4 @@ class Hosts(ActionAPIResource, SearchableAPIResource, ListableAPIResource):
 
         :returns: Dictionary representing the API's JSON response
         """
-
-        for param in ["filter"]:
-            if param in params and isinstance(params[param], list):
-                params[param] = ",".join(params[param])
-
-        return super(Hosts, cls).get_all(**params)
+        pass

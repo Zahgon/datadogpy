@@ -36,23 +36,4 @@ class ServiceCheckClient(object):
     @classmethod
     def _check(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        if args.tags:
-            tags = sorted({t.strip() for t in args.tags.split(",") if t.strip()})
-        else:
-            tags = None
-        res = api.ServiceCheck.check(
-            check=args.check,
-            host_name=args.host_name,
-            status=int(args.status),
-            timestamp=args.timestamp,
-            message=args.message,
-            tags=tags,
-        )
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass

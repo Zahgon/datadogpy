@@ -69,11 +69,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        for p in ["group_states", "tags", "monitor_tags"]:
-            if p in params and isinstance(params[p], list):
-                params[p] = ",".join(params[p])
-
-        return super(Monitor, cls).get_all(**params)
+        pass
 
     @classmethod
     def mute(cls, id, **body):
@@ -90,7 +86,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("POST", "mute", id, **body)
+        pass
 
     @classmethod
     def unmute(cls, id, **body):
@@ -106,7 +102,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("POST", "unmute", id, **body)
+        pass
 
     @classmethod
     def mute_all(cls):
@@ -116,7 +112,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("POST", "mute_all")
+        pass
 
     @classmethod
     def unmute_all(cls):
@@ -126,7 +122,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("POST", "unmute_all")
+        pass
 
     @classmethod
     def search(cls, **params):
@@ -136,7 +132,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("GET", "search", params=params)
+        pass
 
     @classmethod
     def search_groups(cls, **params):
@@ -146,7 +142,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("GET", "groups/search", params=params)
+        pass
 
     @classmethod
     def can_delete(cls, **params):
@@ -156,7 +152,7 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("GET", "can_delete", params=params)
+        pass
 
     @classmethod
     def validate(cls, **body):
@@ -166,4 +162,4 @@ class Monitor(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(Monitor, cls)._trigger_class_action("POST", "validate", **body)
+        pass

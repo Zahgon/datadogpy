@@ -79,19 +79,7 @@ class ServiceLevelObjective(
 
         :returns: SLOs matching the query
         """
-        search_terms = {}  # type: Dict[str, Any]
-        if query:
-            search_terms["query"] = query
-        if ids:
-            search_terms["ids"] = ids
-        if tags_query:
-            search_terms["tags_query"] = tags_query
-        if metrics_query:
-            search_terms["metrics_query"] = metrics_query
-        search_terms["offset"] = offset
-        search_terms["limit"] = limit
-
-        return super(ServiceLevelObjective, cls).get_all(**search_terms)
+        pass
 
     @classmethod
     def update(cls, id, params=None, **body):
@@ -117,7 +105,7 @@ class ServiceLevelObjective(
 
         :returns: SLO ids removed
         """
-        return super(ServiceLevelObjective, cls).delete(id, **params)
+        pass
 
     @classmethod
     def bulk_delete(cls, ops, **params):
@@ -132,13 +120,7 @@ class ServiceLevelObjective(
             `errors` - errors with operation
             `data` - updates and deletions
         """
-        return super(ServiceLevelObjective, cls)._trigger_class_action(
-            "POST",
-            "bulk_delete",
-            body=ops,
-            params=params,
-            suppress_response_errors_on_codes=[200],
-        )
+        pass
 
     @classmethod
     def delete_many(cls, ids, **params):
@@ -151,13 +133,7 @@ class ServiceLevelObjective(
 
         :returns: Dictionary representing the API's JSON response see `data` list(slo ids) && `errors`
         """
-        return super(ServiceLevelObjective, cls)._trigger_class_action(
-            "DELETE",
-            "",
-            params=params,
-            body={"ids": ids},
-            suppress_response_errors_on_codes=[200],
-        )
+        pass
 
     @classmethod
     def can_delete(cls, ids, **params):
@@ -174,14 +150,7 @@ class ServiceLevelObjective(
                   "data.ok" represents a list of SLO ids that have no known references.
                   "errors" contains a dictionary of SLO ID to known reference(s).
         """
-        params["ids"] = ids
-        return super(ServiceLevelObjective, cls)._trigger_class_action(
-            "GET",
-            "can_delete",
-            params=params,
-            body=None,
-            suppress_response_errors_on_codes=[200],
-        )
+        pass
 
     @classmethod
     def history(cls, id, from_ts, to_ts, **params):
@@ -202,17 +171,7 @@ class ServiceLevelObjective(
                   "data.ok" represents a list of SLO ids that have no known references.
                   "errors" contains a dictionary of SLO ID to known reference(s).
         """
-        params["id"] = id
-        params["from_ts"] = force_to_epoch_seconds(from_ts)
-        params["to_ts"] = force_to_epoch_seconds(to_ts)
-        return super(ServiceLevelObjective, cls)._trigger_class_action(
-            "GET",
-            "history",
-            id=id,
-            params=params,
-            body=None,
-            suppress_response_errors_on_codes=[200],
-        )
+        pass
 
     @classmethod
     def search(cls, **params):
@@ -222,4 +181,4 @@ class ServiceLevelObjective(
 
         :returns: Dictionary representing the API's JSON response
         """
-        return super(ServiceLevelObjective, cls)._trigger_class_action("GET", "search", params=params)
+        pass

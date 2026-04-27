@@ -40,12 +40,7 @@ class Synthetics(
 
         :returns: Dictionary representing the API's JSON response
         """
-
-        # API path = "synthetics/tests/<public_test_id>
-
-        name = "tests"
-
-        return super(Synthetics, cls)._trigger_synthetics_class_action("GET", id=id, name=name, params=params)
+        pass
 
     @classmethod
     def get_all_tests(cls, **params):
@@ -55,14 +50,7 @@ class Synthetics(
 
         :returns: Dictionary representing the API's JSON response
         """
-
-        for p in ["locations", "tags"]:
-            if p in params and isinstance(params[p], list):
-                params[p] = ",".join(params[p])
-
-        # API path = "synthetics/tests"
-
-        return super(Synthetics, cls).get(id="tests", params=params)
+        pass
 
     @classmethod
     def get_devices(cls, **params):
@@ -72,12 +60,7 @@ class Synthetics(
 
         :returns: Dictionary representing the API's JSON response
         """
-
-        # API path = "synthetics/browser/devices"
-
-        name = "browser/devices"
-
-        return super(Synthetics, cls)._trigger_synthetics_class_action("GET", name=name, params=params)
+        pass
 
     @classmethod
     def get_locations(cls, **params):
@@ -87,12 +70,7 @@ class Synthetics(
 
         :return: Dictionary representing the API's JSON response
         """
-
-        name = "locations"
-
-        # API path = "synthetics/locations
-
-        return super(Synthetics, cls)._trigger_synthetics_class_action("GET", name=name, params=params)
+        pass
 
     @classmethod
     def get_results(cls, id, **params):
@@ -105,12 +83,7 @@ class Synthetics(
 
         :return: Dictionary representing the API's JSON response
         """
-
-        # API path = "synthetics/tests/<public_test_id>/results
-
-        path = "tests/{}/results".format(id)
-
-        return super(Synthetics, cls)._trigger_synthetics_class_action("GET", path, params=params)
+        pass
 
     @classmethod
     def get_result(cls, id, result_id, **params):
@@ -126,12 +99,7 @@ class Synthetics(
 
         :returns: Dictionary representing the API's JSON response
         """
-
-        # API path = "synthetics/tests/results/<result_id>
-
-        path = "tests/{}/results/{}".format(id, result_id)
-
-        return super(Synthetics, cls)._trigger_synthetics_class_action("GET", path, params=params)
+        pass
 
     @classmethod
     def create_test(cls, **params):
@@ -166,10 +134,7 @@ class Synthetics(
 
         :return: Dictionary representing the API's JSON response
         """
-
-        # API path = "synthetics/tests"
-
-        return super(Synthetics, cls).create(id="tests", **params)
+        pass
 
     @classmethod
     def edit_test(cls, id, **params):
@@ -182,10 +147,7 @@ class Synthetics(
 
         :return: Dictionary representing the API's JSON response
         """
-
-        # API path = "synthetics/tests/<public_test_id>"
-
-        return super(Synthetics, cls).update_synthetics(id=id, **params)
+        pass
 
     @classmethod
     def start_or_pause_test(cls, id, **body):
@@ -201,10 +163,7 @@ class Synthetics(
 
         :returns: Dictionary representing the API's JSON response
         """
-
-        # API path = "synthetics/tests/<public_test_id>/status"
-
-        return super(Synthetics, cls).update_synthetics_items(id=id, **body)
+        pass
 
     @classmethod
     def delete_test(cls, **body):
@@ -217,10 +176,4 @@ class Synthetics(
 
         :return: Dictionary representing the API's JSON response
         """
-
-        if not isinstance(body["public_ids"], list):
-            raise ApiError("Parameter 'public_ids' must be a list")
-
-        # API path = "synthetics/tests/delete
-
-        return super(Synthetics, cls)._trigger_action("POST", name="synthetics", id="tests/delete", **body)
+        pass

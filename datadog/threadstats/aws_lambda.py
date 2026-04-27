@@ -34,39 +34,11 @@ class _LambdaDecorator(object):
     @classmethod
     def _enter(cls):
 
-        with cls._counter_lock:
-            if not cls._was_initialized:
-                cls._was_initialized = True
-                api._api_key = os.environ.get("DATADOG_API_KEY", os.environ.get("DD_API_KEY"))
-                api._api_host = os.environ.get("DATADOG_HOST", "https://api.datadoghq.com")
-
-                # Async initialization of the TLS connection with our endpoints
-                # This avoids adding execution time at the end of the lambda run
-                t = Thread(target=_init_api_client)
-                t.start()
-
-                # Make sure the global ThreadStats has been created
-                _get_lambda_stats()
-            cls._counter = cls._counter + 1
+        pass
 
     @classmethod
     def _close(cls):
-        should_flush = False
-        with cls._counter_lock:
-            cls._counter = cls._counter - 1
-
-            # Flush only when all wrappers are closed
-            if cls._counter <= 0:
-                should_flush = True
-
-        if should_flush:
-            with cls._flush_lock:
-                # Don't flush if other wrappers were opened while _flush_lock was locked
-                with cls._counter_lock:
-                    if cls._counter > 0:
-                        should_flush = False
-                if should_flush:
-                    _get_lambda_stats().flush(float("inf"))
+        pass
 
     def __call__(self, *args, **kw):
         warnings.warn("datadog_lambda_wrapper() is relocated to https://git.io/fjy8o", DeprecationWarning)
@@ -82,17 +54,12 @@ datadog_lambda_wrapper = _LambdaDecorator
 
 
 def _get_lambda_stats():
-    global _lambda_stats
-    # This is not thread-safe, it should be called first by _LambdaDecorator
-    if _lambda_stats is None:
-        _lambda_stats = ThreadStats()
-        _lambda_stats.start(flush_in_greenlet=False, flush_in_thread=False)
-    return _lambda_stats
+    pass
 
 
 def lambda_metric(*args, **kw):
     """ Alias to expose only distributions for lambda functions"""
-    _get_lambda_stats().distribution(*args, **kw)
+    pass
 
 
 def _init_api_client():
@@ -105,7 +72,4 @@ def _init_api_client():
 
     By making the initial request async, we spare a lot of execution time in the lambdas.
     """
-    try:
-        api.api_client.APIClient.submit("GET", "validate")
-    except Exception:
-        pass
+    pass

@@ -92,90 +92,24 @@ class DashboardClient(object):
     @classmethod
     def _post(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        widgets = args.widgets
-        if args.widgets is None:
-            widgets = sys.stdin.read()
-        widgets = json.loads(widgets)
-
-        # Required arguments
-        payload = {"title": args.title, "widgets": widgets, "layout_type": args.layout_type}
-        # Optional arguments
-        if args.description:
-            payload["description"] = args.description
-        if args.read_only:
-            payload["is_read_only"] = args.read_only
-        if args.notify_list:
-            payload["notify_list"] = args.notify_list
-        if args.template_variables:
-            payload["template_variables"] = args.template_variables
-
-        res = api.Dashboard.create(**payload)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _update(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        widgets = args.widgets
-        if args.widgets is None:
-            widgets = sys.stdin.read()
-        widgets = json.loads(widgets)
-
-        # Required arguments
-        payload = {"title": args.title, "widgets": widgets, "layout_type": args.layout_type}
-        # Optional arguments
-        if args.description:
-            payload["description"] = args.description
-        if args.read_only:
-            payload["is_read_only"] = args.read_only
-        if args.notify_list:
-            payload["notify_list"] = args.notify_list
-        if args.template_variables:
-            payload["template_variables"] = args.template_variables
-
-        res = api.Dashboard.update(args.dashboard_id, **payload)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Dashboard.get(args.dashboard_id)
-        report_warnings(res)
-        report_errors(res)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _delete(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        res = api.Dashboard.delete(args.dashboard_id)
-        if res is not None:
-            report_warnings(res)
-            report_errors(res)
+        pass
 
 
 def _json_string(str):
     # type: (str) -> Any
-    try:
-        return json.loads(str)
-    except Exception:
-        raise argparse.ArgumentTypeError("bad json parameter")
+    pass

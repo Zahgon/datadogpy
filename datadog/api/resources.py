@@ -191,10 +191,7 @@ class DeletableAPIResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        path = "{resource_name}/{resource_id}".format(resource_name=cls._resource_name, resource_id=id)
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("DELETE", path, api_version, **params)
+        pass
 
 
 class GetableAPIResource(object):
@@ -244,9 +241,7 @@ class ListableAPIResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("GET", cls._resource_name, api_version, **params)
+        pass
 
 
 class ListableAPISubResource(object):
@@ -272,13 +267,7 @@ class ListableAPISubResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-
-        path = "{resource_name}/{resource_id}/{sub_resource_name}".format(
-            resource_name=cls._resource_name, resource_id=id, sub_resource_name=cls._sub_resource_name
-        )
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("GET", path, api_version, **params)
+        pass
 
 
 class AddableAPISubResource(object):
@@ -307,15 +296,7 @@ class AddableAPISubResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        if params is None:
-            params = {}
-
-        path = "{resource_name}/{resource_id}/{sub_resource_name}".format(
-            resource_name=cls._resource_name, resource_id=id, sub_resource_name=cls._sub_resource_name
-        )
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("POST", path, api_version, body, **params)
+        pass
 
 
 class UpdatableAPISubResource(object):
@@ -344,15 +325,7 @@ class UpdatableAPISubResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        if params is None:
-            params = {}
-
-        path = "{resource_name}/{resource_id}/{sub_resource_name}".format(
-            resource_name=cls._resource_name, resource_id=id, sub_resource_name=cls._sub_resource_name
-        )
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("PUT", path, api_version, body, **params)
+        pass
 
 
 class DeletableAPISubResource(object):
@@ -381,15 +354,7 @@ class DeletableAPISubResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        if params is None:
-            params = {}
-
-        path = "{resource_name}/{resource_id}/{sub_resource_name}".format(
-            resource_name=cls._resource_name, resource_id=id, sub_resource_name=cls._sub_resource_name
-        )
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("DELETE", path, api_version, body, **params)
+        pass
 
 
 class SearchableAPIResource(object):
@@ -411,9 +376,7 @@ class SearchableAPIResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("GET", cls._resource_name, api_version, **params)
+        pass
 
 
 class ActionAPIResource(object):
@@ -447,19 +410,7 @@ class ActionAPIResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        if params is None:
-            params = {}
-
-        api_version = getattr(cls, "_api_version", None)
-
-        if id is None:
-            path = "{resource_name}/{action_name}".format(resource_name=cls._resource_name, action_name=action_name)
-        else:
-            path = "{resource_name}/{resource_id}/{action_name}".format(
-                resource_name=cls._resource_name, resource_id=id, action_name=action_name
-            )
-        body_request = None if method == "GET" else body  # type: Optional[Dict[str, Any]]
-        return APIClient.submit(method, path, api_version, body_request, **params)
+        pass
 
     @classmethod
     def _trigger_action(cls, method, name, id=None, **body):
@@ -481,13 +432,7 @@ class ActionAPIResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        api_version = getattr(cls, "_api_version", None)
-        if id is None:
-            return APIClient.submit(method, name, api_version, body)
-
-        path = "{action_name}/{resource_id}".format(action_name=name, resource_id=id)
-        body_request = None if method == "GET" else body  # type: Optional[Dict[str, Any]]
-        return APIClient.submit(method, path, api_version, body_request)
+        pass
 
 
 class UpdatableAPISyntheticsSubResource(object):
@@ -516,15 +461,7 @@ class UpdatableAPISyntheticsSubResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        if params is None:
-            params = {}
-
-        path = "{resource_name}/tests/{resource_id}/{sub_resource_name}".format(
-            resource_name=cls._resource_name, resource_id=id, sub_resource_name=cls._sub_resource_name
-        )
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("PUT", path, api_version, body, **params)
+        pass
 
 
 class UpdatableAPISyntheticsResource(object):
@@ -549,13 +486,7 @@ class UpdatableAPISyntheticsResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        if params is None:
-            params = {}
-
-        path = "{resource_name}/tests/{resource_id}".format(resource_name=cls._resource_name, resource_id=id)
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("PUT", path, api_version, body, **params)
+        pass
 
 
 class ActionAPISyntheticsResource(object):
@@ -589,16 +520,4 @@ class ActionAPISyntheticsResource(object):
 
         :returns: Dictionary representing the API's JSON response
         """
-        if params is None:
-            params = {}
-
-        api_version = getattr(cls, "_api_version", None)
-
-        if id is None:
-            path = "{resource_name}/{action_name}".format(resource_name=cls._resource_name, action_name=name)
-        else:
-            path = "{resource_name}/{action_name}/{resource_id}".format(
-                resource_name=cls._resource_name, resource_id=id, action_name=name
-            )
-        body_request = None if method == "GET" else body  # type: Optional[Dict[str, Any]]
-        return APIClient.submit(method, path, api_version, body_request, **params)
+        pass

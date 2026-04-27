@@ -64,11 +64,7 @@ class TimedContextManagerDecorator(object):
         @wraps(func)
         def wrapped(*args, **kwargs):
             # type: (*Any, **Any) -> Any
-            start = monotonic()
-            try:
-                return func(*args, **kwargs)
-            finally:
-                self._send(start)
+            pass
 
         return wrapped
 
@@ -96,7 +92,7 @@ class TimedContextManagerDecorator(object):
         self.__enter__()
 
     def stop(self):  # type: (...) -> None
-        self.__exit__(None, None, None)
+        pass
 
 
 class DistributedContextManagerDecorator(TimedContextManagerDecorator):

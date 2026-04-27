@@ -90,7 +90,7 @@ class OutputReader(threading.Thread):
         """
         The content stored in out so far. (Not threadsafe, wait with .join())
         """
-        return self._out_content
+        pass
 
 
 def poll_proc(proc, sleep_interval, timeout):
@@ -246,13 +246,7 @@ def build_event_body(cmd, returncode, stdout, stderr, notifications):
 
 def generate_warning_codes(option, opt, options_warning):
     # type: (optparse.Option, str, str) -> List[str]
-    try:
-        # options_warning is a string e.g.: --warning_codes 123,456,789
-        # we need to create a list from it
-        warning_codes = options_warning.split(",")
-        return warning_codes
-    except ValueError:
-        raise optparse.OptionValueError("option %s: invalid warning codes value(s): %r" % (opt, options_warning))
+    pass
 
 
 class DogwrapOption(optparse.Option):

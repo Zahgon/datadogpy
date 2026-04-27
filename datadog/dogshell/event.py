@@ -22,55 +22,27 @@ time_pat = re.compile(r"(?P<delta>[0-9]*\.?[0-9]+)(?P<unit>[mhd])")
 
 def prettyprint_event(event):
     # type: (Dict[str, Any]) -> None
-    title = event["title"] or ""
-    text = event.get("text", "") or ""
-    handle = event.get("handle", "") or ""
-    date = event["date_happened"]
-    dt = datetime.datetime.fromtimestamp(date)
-    link = event["url"]
-
-    # Print
-    print((title + " " + text + " " + " (" + handle + ")").strip())
-    print(dt.isoformat(" ") + " | " + link)
+    pass
 
 
 def print_event(event):
     # type: (Dict[str, Any]) -> None
-    prettyprint_event(event)
+    pass
 
 
 def prettyprint_event_details(event):
     # type: (Dict[str, Any]) -> None
-    prettyprint_event(event)
+    pass
 
 
 def print_event_details(event):
     # type: (Dict[str, Any]) -> None
-    prettyprint_event(event)
+    pass
 
 
 def parse_time(timestring):
     # type: (Optional[str]) -> int
-    now = time.mktime(datetime.datetime.now().timetuple())
-    if timestring is None:
-        t = now
-    else:
-        try:
-            t = int(timestring)
-        except Exception:
-            match = time_pat.match(timestring)
-            if match is None:
-                raise Exception
-            delta = float(match.group("delta"))
-            unit = match.group("unit")
-            if unit == "m":
-                delta = delta * 60
-            if unit == "h":
-                delta = delta * 60 * 60
-            if unit == "d":
-                delta = delta * 60 * 60 * 24
-            t = now - int(delta)
-    return int(t)
+    pass
 
 
 class EventClient(object):
@@ -129,86 +101,14 @@ class EventClient(object):
         """
         Post an event.
         """
-        api._timeout = args.timeout
-        format = args.format
-        message = args.message
-        if message is None:
-            message = sys.stdin.read()
-        if args.tags is not None:
-            tags = [t.strip() for t in args.tags.split(",")]
-        else:
-            tags = None
-
-        host = None if args.no_host else args.host
-
-        # Submit event
-        res = api.Event.create(
-            title=args.title,
-            text=message,
-            date_happened=args.date_happened,
-            handle=args.handle,
-            priority=args.priority,
-            related_event_id=args.related_event_id,
-            tags=tags,
-            host=host,
-            device=args.device,
-            aggregation_key=args.aggregation_key,
-            source_type_name=args.type,
-            alert_type=args.alert_type,
-        )
-
-        # Report
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            prettyprint_event(res["event"])
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            print_event(res["event"])
+        pass
 
     @classmethod
     def _show(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Event.get(args.event_id)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            prettyprint_event_details(res["event"])
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            print_event_details(res["event"])
+        pass
 
     @classmethod
     def _stream(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        if args.sources is not None:
-            sources = [s.strip() for s in args.sources.split(",")]
-        else:
-            sources = None
-        if args.tags is not None:
-            tags = [t.strip() for t in args.tags.split(",")]
-        else:
-            tags = None
-        start = parse_time(args.start)
-        end = parse_time(args.end)
-        # res = api.Event.query(start=start, end=end)
-        # TODO FIXME
-        res = api.Event.query(start=start, end=end, priority=args.priority, sources=sources, tags=tags)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            for event in res["events"]:
-                prettyprint_event(event)
-                print()
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            for event in res["events"]:
-                print_event(event)
-                print()
+        pass

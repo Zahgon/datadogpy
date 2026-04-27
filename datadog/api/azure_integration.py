@@ -31,7 +31,7 @@ class AzureIntegration(
 
         >>> api.AzureIntegration.list()
         """
-        return super(AzureIntegration, cls).get(id=cls._resource_id, **params)
+        pass
 
     @classmethod
     def create(cls, attach_host_name=False, method="POST", id=None, params=None, **body):
@@ -60,7 +60,7 @@ class AzureIntegration(
 
         >>> api.AzureIntegration.delete(tenant_name=tenant_name, client_id=client_id)
         """
-        return super(AzureIntegration, cls).delete(id=cls._resource_id, body=body)
+        pass
 
     @classmethod
     def update_host_filters(cls, **params):
@@ -75,8 +75,7 @@ class AzureIntegration(
         >>> api.AzureIntegration.update_host_filters(tenant_name=tenant_name, client_id=client_id, \
             host_filters=host_filters)
         """
-        cls._sub_resource_name = "host_filters"
-        return super(AzureIntegration, cls).add_items(id=cls._resource_id, **params)
+        pass
 
     @classmethod
     def update(cls, id=None, params=None, **body):

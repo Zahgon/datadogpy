@@ -164,15 +164,7 @@ class ThreadStats(object):
         atexit.register(lambda: self.flush(float("inf")))
 
     def stop(self):
-        if not self._is_auto_flushing:
-            return
-
-        if self._flush_thread:
-            self._flush_thread.end()
-            self._is_auto_flushing = False
-            return
-
-        return
+        pass
 
     def event(
         self,
@@ -225,10 +217,7 @@ class ThreadStats(object):
         >>> stats.gauge("process.uptime", time.time() - process_start_time)
         >>> stats.gauge("cache.bytes.free", cache.get_free_bytes(), tags=["version:1.0"])
         """
-        if not self._disabled:
-            self._metric_aggregator.add_point(
-                metric_name, tags, timestamp or time(), value, Gauge, sample_rate=sample_rate, host=host
-            )
+        pass
 
     def set(self, metric_name, value, timestamp=None, tags=None, sample_rate=1, host=None):
         """
@@ -238,10 +227,7 @@ class ThreadStats(object):
 
         >>> stats.set("example_metric.set", "value_1", tags=["environment:dev"])
         """
-        if not self._disabled:
-            self._metric_aggregator.add_point(
-                metric_name, tags, timestamp or time(), value, Set, sample_rate=sample_rate, host=host
-            )
+        pass
 
     def increment(self, metric_name, value=1, timestamp=None, tags=None, sample_rate=1, host=None):
         """
@@ -252,10 +238,7 @@ class ThreadStats(object):
         >>> stats.increment('home.page.hits')
         >>> stats.increment('bytes.processed', file.size())
         """
-        if not self._disabled:
-            self._metric_aggregator.add_point(
-                metric_name, tags, timestamp or time(), value, Counter, sample_rate=sample_rate, host=host
-            )
+        pass
 
     def decrement(self, metric_name, value=1, timestamp=None, tags=None, sample_rate=1, host=None):
         """
@@ -265,10 +248,7 @@ class ThreadStats(object):
         >>> stats.decrement("files.remaining")
         >>> stats.decrement("active.connections", 2)
         """
-        if not self._disabled:
-            self._metric_aggregator.add_point(
-                metric_name, tags, timestamp or time(), -value, Counter, sample_rate=sample_rate, host=host
-            )
+        pass
 
     def histogram(self, metric_name, value, timestamp=None, tags=None, sample_rate=1, host=None):
         """
@@ -279,10 +259,7 @@ class ThreadStats(object):
 
         >>> stats.histogram("uploaded_file.size", uploaded_file.size())
         """
-        if not self._disabled:
-            self._metric_aggregator.add_point(
-                metric_name, tags, timestamp or time(), value, Histogram, sample_rate=sample_rate, host=host
-            )
+        pass
 
     def distribution(self, metric_name, value, timestamp=None, tags=None, sample_rate=1, host=None):
         """
@@ -293,10 +270,7 @@ class ThreadStats(object):
 
         >>> stats.distribution("uploaded_file.size", uploaded_file.size())
         """
-        if not self._disabled:
-            self._metric_aggregator.add_point(
-                metric_name, tags, timestamp or time(), value, Distribution, sample_rate=sample_rate, host=host
-            )
+        pass
 
     def timing(self, metric_name, value, timestamp=None, tags=None, sample_rate=1, host=None):
         """
@@ -358,12 +332,7 @@ class ThreadStats(object):
 
         def wrapper(func):
             @wraps(func)
-            def wrapped(*args, **kwargs):
-                with self.timer(metric_name, sample_rate, tags, host):
-                    result = func(*args, **kwargs)
-                    return result
-
-            return wrapped
+            pass
 
         return wrapper
 

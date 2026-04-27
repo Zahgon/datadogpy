@@ -49,78 +49,19 @@ class TagClient(object):
     @classmethod
     def _add(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Tag.create(args.host, tags=args.tag)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print("Tags for '%s':" % res["host"])
-            for c in res["tags"]:
-                print("  " + c)
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            for c in res["tags"]:
-                print(c)
+        pass
 
     @classmethod
     def _replace(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Tag.update(args.host, tags=args.tag)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print("Tags for '%s':" % res["host"])
-            for c in res["tags"]:
-                print("  " + c)
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            for c in res["tags"]:
-                print(c)
+        pass
 
     @classmethod
     def _show(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        if args.host == "all":
-            res = api.Tag.get_all()
-        else:
-            res = api.Tag.get(args.host)
-        report_warnings(res)
-        report_errors(res)
-        if args.host == "all":
-            if format == "pretty":
-                for tag, hosts in list(res["tags"].items()):
-                    for host in hosts:
-                        print(tag)
-                        print("  " + host)
-                    print()
-            elif format == "raw":
-                print(json.dumps(res))
-            else:
-                for tag, hosts in list(res["tags"].items()):
-                    for host in hosts:
-                        print(tag + "\t" + host)
-        else:
-            if format == "pretty":
-                for tag in res["tags"]:
-                    print(tag)
-            elif format == "raw":
-                print(json.dumps(res))
-            else:
-                for tag in res["tags"]:
-                    print(tag)
+        pass
 
     @classmethod
     def _detach(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        res = api.Tag.delete(args.host)
-        if res is not None:
-            report_warnings(res)
-            report_errors(res)
+        pass

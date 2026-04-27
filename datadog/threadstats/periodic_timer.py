@@ -23,7 +23,7 @@ class PeriodicTimer(Thread):
         self.finished = Event()
 
     def end(self):
-        self.finished.set()
+        pass
 
     def run(self):
         while not self.finished.wait(self.interval):

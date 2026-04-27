@@ -86,14 +86,4 @@ class Event(GetableAPIResource, CreateableAPIResource, SearchableAPIResource):
         >>> api.Event.query(start=1313769783, end=1419436870, priority="normal", \
             tags=["application:web"])
         """
-
-        def timestamp_to_integer(k, v):
-            # type: (str, Any) -> Any
-            if k in cls._timestamp_keys:
-                return int(v)
-            else:
-                return v
-
-        params = {k: timestamp_to_integer(k, v) for k, v in params.items()}
-
-        return super(Event, cls)._search(**params)
+        pass

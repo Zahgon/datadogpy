@@ -127,20 +127,7 @@ def get_hostname(hostname_from_config):
 
 def get_ec2_instance_id():
     # type: () -> Optional[str]
-    try:
-        # Remember the previous default timeout
-        old_timeout = socket.getdefaulttimeout()
-
-        # Try to query the EC2 internal metadata service, but fail fast
-        socket.setdefaulttimeout(0.25)
-
-        try:
-            return url_lib.urlopen(url_lib.Request("http://169.254.169.254/latest/" "meta-data/instance-id")).read()
-        finally:
-            # Reset the previous default timeout
-            socket.setdefaulttimeout(old_timeout)
-    except Exception:
-        return socket.gethostname()
+    pass
 
 
 class GCE(object):
@@ -203,45 +190,7 @@ class EC2(object):
     @staticmethod
     def get_tags(agentConfig):
         # type: (Dict[str, Any]) -> List[str]
-        if not agentConfig["collect_instance_metadata"]:
-            log.info("Instance metadata collection is disabled. Not collecting it.")
-            return []
-
-        socket_to = None
-        try:
-            socket_to = socket.getdefaulttimeout()
-            socket.setdefaulttimeout(EC2.TIMEOUT)
-        except Exception:
-            pass
-
-        try:
-            iam_role = url_lib.urlopen(EC2.URL + "/iam/security-credentials").read().strip()
-            iam_params = json.loads(
-                url_lib.urlopen(EC2.URL + "/iam/security-credentials" + "/" + str(iam_role)).read().strip()
-            )
-            from boto.ec2.connection import EC2Connection
-
-            connection = EC2Connection(
-                aws_access_key_id=iam_params["AccessKeyId"],
-                aws_secret_access_key=iam_params["SecretAccessKey"],
-                security_token=iam_params["Token"],
-            )
-            instance_object = connection.get_only_instances([EC2.metadata["instance-id"]])[0]
-
-            EC2_tags = [u"%s:%s" % (tag_key, tag_value) for tag_key, tag_value in iteritems(instance_object.tags)]
-
-        except Exception:
-            log.exception("Problem retrieving custom EC2 tags")
-            EC2_tags = []
-
-        try:
-            if socket_to is None:
-                socket_to = 3
-            socket.setdefaulttimeout(socket_to)
-        except Exception:
-            pass
-
-        return EC2_tags
+        pass
 
     @staticmethod
     def get_metadata(agentConfig):

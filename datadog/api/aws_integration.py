@@ -37,7 +37,7 @@ class AwsIntegration(
 
         >>> api.AwsIntegration.list()
         """
-        return super(AwsIntegration, cls).get(id=cls._resource_id, **params)
+        pass
 
     @classmethod
     def create(cls, attach_host_name=False, method="POST", id=None, params=None, **body):
@@ -229,7 +229,7 @@ class AwsIntegration(
 
         >>> api.AwsIntegration.delete()
         """
-        return super(AwsIntegration, cls).delete(id=cls._resource_id, body=body)
+        pass
 
     @classmethod
     def list_namespace_rules(cls, **params):
@@ -239,8 +239,7 @@ class AwsIntegration(
 
         >>> api.AwsIntegration.list_namespace_rules()
         """
-        cls._sub_resource_name = "available_namespace_rules"
-        return super(AwsIntegration, cls).get_items(id=cls._resource_id, **params)
+        pass
 
     @classmethod
     def generate_new_external_id(cls, **params):
@@ -253,5 +252,4 @@ class AwsIntegration(
 
         >>> api.AwsIntegration.generate_new_external_id()
         """
-        cls._sub_resource_name = "generate_new_external_id"
-        return super(AwsIntegration, cls).update_items(id=cls._resource_id, **params)
+        pass

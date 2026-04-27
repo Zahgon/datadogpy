@@ -117,206 +117,60 @@ class ScreenboardClient(object):
     @classmethod
     def _pull(cls, args):
         # type: (argparse.Namespace) -> None
-        cls._write_screen_to_file(args.screenboard_id, args.filename, args.timeout, args.format, args.string_ids)
+        pass
 
     # TODO Is there a test for this one ?
     @classmethod
     def _push(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        for f in args.file:
-            screen_obj = json.load(f)
-
-            if args.append_auto_text:
-                datetime_str = datetime.now().strftime("%x %X")
-                auto_text = "<br/>\nUpdated at {0} from {1} ({2}) on {3}".format(
-                    datetime_str, f.name, screen_obj["id"], platform.node()
-                )
-                screen_obj["description"] += auto_text
-
-            if "id" in screen_obj:
-                # Always convert to int, in case it was originally a string.
-                screen_obj["id"] = int(screen_obj["id"])
-                res = api.Screenboard.update(**screen_obj)
-            else:
-                res = api.Screenboard.create(**screen_obj)
-
-            if "errors" in res:
-                print_err("Upload of screenboard {0} from file {1} failed.".format(screen_obj["id"], f.name))
-
-            report_warnings(res)
-            report_errors(res)
-
-            if args.format == "pretty":
-                print(pretty_json(res))
-            else:
-                print(json.dumps(res))
-
-            if args.format == "pretty":
-                print("Uploaded file {0} (screenboard {1})".format(f.name, screen_obj["id"]))
+        pass
 
     @classmethod
     def _write_screen_to_file(cls, screenboard_id, filename, timeout, format="raw", string_ids=False):
         # type: (Union[str, int], str, int, str, bool) -> None
-        with open(filename, "w") as f:
-            res = api.Screenboard.get(screenboard_id)
-            report_warnings(res)
-            report_errors(res)
-
-            screen_obj = res
-            if "resource" in screen_obj:
-                del screen_obj["resource"]
-            if "url" in screen_obj:
-                del screen_obj["url"]
-
-            if string_ids:
-                screen_obj["id"] = str(screen_obj["id"])
-
-            json.dump(screen_obj, f, indent=2)
-
-            if format == "pretty":
-                print("Downloaded screenboard {0} to file {1}".format(screenboard_id, filename))
-            else:
-                print("{0} {1}".format(screenboard_id, filename))
+        pass
 
     @classmethod
     def _post(cls, args):
         # type: (argparse.Namespace) -> None
-        graphs = sys.stdin.read()
-        api._timeout = args.timeout
-        format = args.format
-        graphs = args.graphs
-        if args.graphs is None:
-            graphs = sys.stdin.read()
-        graphs = json.loads(graphs)
-        res = api.Screenboard.create(
-            title=args.title,
-            description=args.description,
-            graphs=[graphs],
-            template_variables=args.template_variables,
-            width=args.width,
-            height=args.height,
-        )
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _update(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        graphs = args.graphs
-        if args.graphs is None:
-            graphs = sys.stdin.read()
-        graphs = json.loads(graphs)
-
-        res = api.Screenboard.update(
-            args.screenboard_id,
-            board_title=args.title,
-            description=args.description,
-            widgets=graphs,
-            template_variables=args.template_variables,
-            width=args.width,
-            height=args.height,
-        )
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _web_view(cls, args):
         # type: (argparse.Namespace) -> None
-        dash_id = json.load(args.file)["id"]
-        url = (api._api_host or "") + "/dash/dash/{0}".format(dash_id)
-        webbrowser.open(url)
+        pass
 
     @classmethod
     def _show(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Screenboard.get(args.screenboard_id)
-        report_warnings(res)
-        report_errors(res)
-
-        if args.string_ids:
-            res["id"] = str(res["id"])
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _delete(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        # TODO CHECK
-        res = api.Screenboard.delete(args.screenboard_id)
-        if res is not None:
-            report_warnings(res)
-            report_errors(res)
+        pass
 
     @classmethod
     def _share(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Screenboard.share(args.screenboard_id)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _revoke(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Screenboard.revoke(args.screenboard_id)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _new_file(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        graphs = args.graphs
-        if args.graphs is None:
-            graphs = sys.stdin.read()
-        graphs = json.loads(graphs)
-        res = api.Screenboard.create(
-            board_title=args.filename, description="Description for {0}".format(args.filename), widgets=[graphs]
-        )
-        report_warnings(res)
-        report_errors(res)
-
-        cls._write_screen_to_file(res["id"], args.filename, args.timeout, format, args.string_ids)
-
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
 
 def _template_variables(tpl_var_input):
     # type: (str) -> Union[List[str], List[Dict[str, str]]]
-    if "[" not in tpl_var_input:
-        return [v.strip() for v in tpl_var_input.split(",")]
-    else:
-        try:
-            return json.loads(tpl_var_input)
-        except Exception:
-            raise argparse.ArgumentTypeError("bad template_variable json parameter")
+    pass

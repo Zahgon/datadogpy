@@ -9,20 +9,4 @@ from typing import Any, Callable
 
 def deprecated(message):
     # type: (str) -> Callable[[Callable[..., Any]], Callable[..., Any]]
-    def deprecated_decorator(func):
-        # type: (Callable[..., Any]) -> Callable[..., Any]
-        @wraps(func)
-        def deprecated_func(*args, **kwargs):
-            # type: (*Any, **Any) -> Any
-            warnings.warn(
-                "'{0}' is a deprecated function. {1}".format(func.__name__, message),
-                category=DeprecationWarning,
-                stacklevel=2,
-            )
-            warnings.simplefilter('default', DeprecationWarning)
-
-            return func(*args, **kwargs)
-
-        return deprecated_func
-
-    return deprecated_decorator
+    pass

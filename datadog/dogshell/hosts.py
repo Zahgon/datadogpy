@@ -69,35 +69,9 @@ class HostsClient(object):
     @classmethod
     def _list(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Hosts.get_all(
-            filter=args.filter,
-            sort_field=args.sort_field,
-            sort_dir=args.sort_dir,
-            start=args.start,
-            count=args.count,
-            from_=args.from_,
-            include_hosts_metadata=args.include_hosts_metadata,
-            # this doesn't seem to actually filter and I don't need it for now.
-            # include_muted_hosts_data=args.include_muted_hosts_data
-        )
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _totals(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Hosts.totals(from_=args.from_)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass

@@ -35,15 +35,7 @@ def report_errors(res):
 
 def report_warnings(res):
     # type: (Dict[str, Any]) -> bool
-    if "warnings" in res:
-        warnings = res["warnings"]
-        if isinstance(warnings, list):
-            for warning in warnings:
-                print_err("WARNING: {}".format(warning))
-        else:
-            print_err("WARNING: {}".format(warnings))
-        return True
-    return False
+    pass
 
 
 class DogshellConfig(IterableUserDict):

@@ -30,16 +30,7 @@ class Metric(SearchableAPIResource, SendableAPIResource, ListableAPIResource):
 
         :returns: Dictionary containing a list of active metrics
         """
-
-        cls._resource_name = cls._METRIC_LIST_ENDPOINT
-
-        try:
-            seconds = int(from_epoch)
-            params = {"from": seconds}
-        except ValueError:
-            raise ApiError("Parameter 'from_epoch' must be an integer")
-
-        return super(Metric, cls).get_all(**params)
+        pass
 
     @staticmethod
     def _rename_metric_type(metric):
@@ -144,16 +135,4 @@ class Metric(SearchableAPIResource, SendableAPIResource, ListableAPIResource):
         >>> api.Metric.query(start=int(time.time()) - 3600, end=int(time.time()),
                              query='avg:system.cpu.idle{*}')
         """
-        # Set the right endpoint
-        cls._resource_name = cls._METRIC_QUERY_ENDPOINT
-
-        # `from` is a reserved keyword in Python, therefore
-        # `api.Metric.query(from=...)` is not permitted
-        # -> map `start` to `from` and `end` to `to`
-        try:
-            params["from"] = params.pop("start")
-            params["to"] = params.pop("end")
-        except KeyError as e:
-            raise ApiError("The parameter '{0}' is required".format(e.args[0]))
-
-        return super(Metric, cls)._search(**params)
+        pass

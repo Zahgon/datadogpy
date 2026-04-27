@@ -44,115 +44,19 @@ class CommentClient(object):
     @classmethod
     def _post(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        handle = args.handle
-        comment = args.comment
-        format = args.format
-        if comment is None:
-            comment = sys.stdin.read()
-        res = api.Comment.create(handle=handle, message=comment)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            message = res["comment"]["message"]
-            lines = message.split("\n")
-            message = "\n".join(["    " + line for line in lines])
-            print("id\t\t" + str(res["comment"]["id"]))
-            print("url\t\t" + res["comment"]["url"])
-            print("resource\t" + res["comment"]["resource"])
-            print("handle\t\t" + res["comment"]["handle"])
-            print("message\n" + message)
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            print("id\t\t" + str(res["comment"]["id"]))
-            print("url\t\t" + res["comment"]["url"])
-            print("resource\t" + res["comment"]["resource"])
-            print("handle\t\t" + res["comment"]["handle"])
-            print("message\t\t" + res["comment"]["message"].__repr__())
+        pass
 
     @classmethod
     def _update(cls, args):
         # type: (argparse.Namespace) -> None
-        handle = args.handle
-        comment = args.comment
-        id = args.comment_id
-        format = args.format
-        if comment is None:
-            comment = sys.stdin.read()
-        res = api.Comment.update(id, handle=handle, message=comment)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            message = res["comment"]["message"]
-            lines = message.split("\n")
-            message = "\n".join(["    " + line for line in lines])
-            print("id\t\t" + str(res["comment"]["id"]))
-            print("url\t\t" + res["comment"]["url"])
-            print("resource\t" + res["comment"]["resource"])
-            print("handle\t\t" + res["comment"]["handle"])
-            print("message\n" + message)
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            print("id\t\t" + str(res["comment"]["id"]))
-            print("url\t\t" + res["comment"]["url"])
-            print("resource\t" + res["comment"]["resource"])
-            print("handle\t\t" + res["comment"]["handle"])
-            print("message\t\t" + res["comment"]["message"].__repr__())
+        pass
 
     @classmethod
     def _reply(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        handle = args.handle
-        comment = args.comment
-        id = args.comment_id
-        format = args.format
-        if comment is None:
-            comment = sys.stdin.read()
-        res = api.Comment.create(handle=handle, message=comment, related_event_id=id)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            message = res["comment"]["message"]
-            lines = message.split("\n")
-            message = "\n".join(["    " + line for line in lines])
-            print("id\t\t" + str(res["comment"]["id"]))
-            print("url\t\t" + res["comment"]["url"])
-            print("resource\t" + res["comment"]["resource"])
-            print("handle\t\t" + res["comment"]["handle"])
-            print("message\n" + message)
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            print("id\t\t" + str(res["comment"]["id"]))
-            print("url\t\t" + res["comment"]["url"])
-            print("resource\t" + res["comment"]["resource"])
-            print("handle\t\t" + res["comment"]["handle"])
-            print("message\t\t" + res["comment"]["message"].__repr__())
+        pass
 
     @classmethod
     def _show(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        id = args.comment_id
-        format = args.format
-        res = api.Event.get(id)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            message = res["event"]["text"]
-            lines = message.split("\n")
-            message = "\n".join(["    " + line for line in lines])
-            print("id\t\t" + str(res["event"]["id"]))
-            print("url\t\t" + res["event"]["url"])
-            print("resource\t" + res["event"]["resource"])
-            print("message\n" + message)
-        elif format == "raw":
-            print(json.dumps(res))
-        else:
-            print("id\t\t" + str(res["event"]["id"]))
-            print("url\t\t" + res["event"]["url"])
-            print("resource\t" + res["event"]["resource"])
-            print("message\t\t" + res["event"]["text"].__repr__())
+        pass

@@ -25,29 +25,7 @@ def api_cmd(f):
     """
     Decorator for security monitoring commands.
     """
-    @wraps(f)
-    def wrapper(args):
-        # type: (argparse.Namespace) -> int
-        """
-        A decorator that reports errors and warnings.
-        """
-        api._timeout = args.timeout
-        format = args.format
-        try:
-            res = f(args)
-            if res is None:
-                return 0
-            if report_errors(res) or report_warnings(res):
-                return 1
-            if format == "pretty":
-                print(pretty_json(res))
-            else:
-                print(json.dumps(res))
-            return 0
-        except Exception as e:
-            print_err("ERROR: {}".format(str(e)))
-            return 1
-    return wrapper
+    pass
 
 
 class SecurityMonitoringClient(object):
@@ -163,26 +141,13 @@ class SecurityMonitoringClient(object):
     def _show_rule(cls, args):
         # type: (argparse.Namespace) -> int
         @api_cmd
-        def show_rule_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            return SecurityMonitoringRule.get(args.rule_id)
-        return show_rule_cmd(args)
+        pass
 
     @classmethod
     def _show_all_rules(cls, args):
         # type: (argparse.Namespace) -> int
         @api_cmd
-        def show_all_rules_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            params = {}
-
-            if args.page_size:
-                params["page[size]"] = args.page_size
-            if args.page_number:
-                params["page[number]"] = args.page_number
-
-            return SecurityMonitoringRule.get_all(**params)
-        return show_all_rules_cmd(args)
+        pass
 
     @classmethod
     def _create_rule(cls, args):
@@ -190,18 +155,7 @@ class SecurityMonitoringClient(object):
         """
         Create a security monitoring rule.
         """
-        @api_cmd
-        def create_rule_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            try:
-                with open(args.file, "r") as f:
-                    rule_data = json.load(f)
-            except Exception as e:
-                print("Error reading rule file: {}".format(str(e)), file=sys.stderr)
-                return {}
-
-            return SecurityMonitoringRule.create(**rule_data)
-        return create_rule_cmd(args)
+        pass
 
     @classmethod
     def _update_rule(cls, args):
@@ -209,18 +163,7 @@ class SecurityMonitoringClient(object):
         """
         Update a security monitoring rule.
         """
-        @api_cmd
-        def update_rule_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            try:
-                with open(args.file, "r") as f:
-                    rule_data = json.load(f)
-            except Exception as e:
-                print("Error reading rule file: {}".format(str(e)), file=sys.stderr)
-                return {}
-
-            return SecurityMonitoringRule.update(args.rule_id, **rule_data)
-        return update_rule_cmd(args)
+        pass
 
     @classmethod
     def _delete_rule(cls, args):
@@ -228,11 +171,7 @@ class SecurityMonitoringClient(object):
         """
         Delete a security monitoring rule.
         """
-        @api_cmd
-        def delete_rule_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            return SecurityMonitoringRule.delete(args.rule_id)
-        return delete_rule_cmd(args)
+        pass
 
     @classmethod
     def _list_signals(cls, args):
@@ -240,26 +179,7 @@ class SecurityMonitoringClient(object):
         """
         List security monitoring signals.
         """
-        @api_cmd
-        def list_signals_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            params = {}
-
-            if args.query:
-                params["filter[query]"] = args.query
-            if args.from_time:
-                params["filter[from]"] = args.from_time
-            if args.to_time:
-                params["filter[to]"] = args.to_time
-            if args.sort:
-                params["sort"] = args.sort
-            if args.page_size:
-                params["page[size]"] = args.page_size
-            if args.page_cursor:
-                params["page[cursor]"] = args.page_cursor
-
-            return SecurityMonitoringSignal.get_all(**params)
-        return list_signals_cmd(args)
+        pass
 
     @classmethod
     def _get_signal(cls, args):
@@ -267,11 +187,7 @@ class SecurityMonitoringClient(object):
         """
         Get a security monitoring signal.
         """
-        @api_cmd
-        def get_signal_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            return SecurityMonitoringSignal.get(args.signal_id)
-        return get_signal_cmd(args)
+        pass
 
     @classmethod
     def _change_triage_state(cls, args):
@@ -279,8 +195,4 @@ class SecurityMonitoringClient(object):
         """
         Change triage state of security signals.
         """
-        @api_cmd
-        def change_triage_state_cmd(args):
-            # type: (argparse.Namespace) -> Optional[Dict[str, Any]]
-            return SecurityMonitoringSignal.change_triage_state(args.signal_id, args.state)
-        return change_triage_state_cmd(args)
+        pass

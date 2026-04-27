@@ -73,49 +73,29 @@ class Aggregator(object):
 
     def count(self, name, value, tags, rate, timestamp=0, cardinality=None):
         # type: (str, Any, Optional[List[str]], Optional[float], int, Optional[str]) -> None
-        return self.add_metric(
-            MetricType.COUNT, CountMetric, name, value, tags, rate, timestamp, cardinality
-        )
+        pass
 
     def gauge(self, name, value, tags, rate, timestamp=0, cardinality=None):
         # type: (str, Any, Optional[List[str]], Optional[float], int, Optional[str]) -> None
-        return self.add_metric(
-            MetricType.GAUGE, GaugeMetric, name, value, tags, rate, timestamp, cardinality
-        )
+        pass
 
     def set(self, name, value, tags, rate, timestamp=0, cardinality=None):
         # type: (str, Any, Optional[List[str]], Optional[float], int, Optional[str]) -> None
-        return self.add_metric(
-            MetricType.SET, SetMetric, name, value, tags, rate, timestamp, cardinality
-        )
+        pass
 
     def add_metric(
         self, metric_type, metric_class, name, value, tags, rate, timestamp=0, cardinality=None
     ):
         # type: (str, Any, str, Any, Optional[List[str]], Optional[float], int, Optional[str]) -> None
-        context = self.get_context(name, tags)
-        with self._locks[metric_type]:
-            if context in self.metrics_map[metric_type]:
-                self.metrics_map[metric_type][context].aggregate(value)
-            else:
-                if cardinality is None:
-                    cardinality = self.cardinality
-                validate_cardinality(cardinality)
-                self.metrics_map[metric_type][context] = metric_class(
-                    name, value, tags, rate, timestamp, cardinality
-                )
+        pass
 
     def histogram(self, name, value, tags, rate, cardinality=None):
         # type: (str, Any, Optional[List[str]], Optional[float], Optional[str]) -> None
-        return self.add_max_sample_metric(
-            MetricType.HISTOGRAM, name, value, tags, rate, cardinality
-        )
+        pass
 
     def distribution(self, name, value, tags, rate, cardinality=None):
         # type: (str, Any, Optional[List[str]], Optional[float], Optional[str]) -> None
-        return self.add_max_sample_metric(
-            MetricType.DISTRIBUTION, name, value, tags, rate, cardinality
-        )
+        pass
 
     def timing(self, name, value, tags, rate, cardinality=None):
         # type: (str, Any, Optional[List[str]], Optional[float], Optional[str]) -> None

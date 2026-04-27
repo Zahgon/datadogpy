@@ -17,9 +17,4 @@ class Logs(CreateableAPIResource):
     @classmethod
     def list(cls, data):
         # type: (Any) -> Any
-        path = "{resource_name}/list".format(
-            resource_name=cls._resource_name,
-        )
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("POST", path, api_version, data)
+        pass

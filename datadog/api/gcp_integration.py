@@ -22,7 +22,7 @@ class GcpIntegration(GetableAPIResource, CreateableAPIResource, DeletableAPIReso
 
         >>> api.GcpIntegration.list()
         """
-        return super(GcpIntegration, cls).get(id=cls._resource_id, **params)
+        pass
 
     @classmethod
     def delete(cls, id=None, **body):
@@ -35,7 +35,7 @@ class GcpIntegration(GetableAPIResource, CreateableAPIResource, DeletableAPIReso
 
         >>> api.GcpIntegration.delete(project_id=project_id, client_email=client_email)
         """
-        return super(GcpIntegration, cls).delete(id=cls._resource_id, body=body)
+        pass
 
     @classmethod
     def create(cls, attach_host_name=False, method="POST", id=None, params=None, **body):

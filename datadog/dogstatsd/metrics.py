@@ -31,7 +31,7 @@ class CountMetric(MetricAggregator):
 
     def aggregate(self, v):
         # type: (float) -> None
-        self.value += v
+        pass
 
 
 class GaugeMetric(MetricAggregator):
@@ -43,7 +43,7 @@ class GaugeMetric(MetricAggregator):
 
     def aggregate(self, v):
         # type: (float) -> None
-        self.value = v
+        pass
 
 
 class SetMetric(MetricAggregator):
@@ -58,7 +58,7 @@ class SetMetric(MetricAggregator):
 
     def aggregate(self, v):
         # type: (float) -> None
-        self.data.add(v)
+        pass
 
     def get_data(self):
         # type: () -> List[MetricAggregator]

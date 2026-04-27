@@ -55,65 +55,14 @@ class Cgroup(object):
     def _is_host_cgroup_namespace(self):
         # type: () -> bool
         """Check if the current process is in a host cgroup namespace."""
-        try:
-            return (
-                os.stat(self.CGROUP_NS_PATH).st_ino == self.HOST_CGROUP_NAMESPACE_INODE
-                if os.path.exists(self.CGROUP_NS_PATH)
-                else False
-            )
-        except Exception:
-            return False
+        pass
 
     def _read_cgroup_path(self):
         # type: () -> Optional[str]
         """Read the container ID from the cgroup file."""
-        try:
-            with open(self.CGROUP_PATH, mode="r") as fp:
-                for line in fp:
-                    line = line.strip()
-                    match = self.LINE_RE.match(line)
-                    if not match:
-                        continue
-                    _, _, path = match.groups()
-                    parts = list(path.split("/"))
-                    if parts:
-                        match = self.CONTAINER_RE.match(parts.pop())
-                        if match:
-                            return "ci-{0}".format(match.group(1))
-        except IOError as e:
-            if e.errno != errno.ENOENT:
-                raise NotImplementedError("Unable to open {}.".format(self.CGROUP_PATH))
-        except Exception as e:
-            raise UnresolvableContainerID("Unable to read the container ID: " + str(e))
-        return None
+        pass
 
     def _get_cgroup_from_inode(self):
         # type: () -> Optional[str]
         """Read the container ID from the cgroup inode."""
-        # Parse /proc/self/cgroup and get a map of controller to its associated cgroup node path.
-        cgroup_controllers_paths = {}
-        with open(self.CGROUP_PATH, mode="r") as fp:
-            for line in fp:
-                tokens = line.strip().split(":")
-                if len(tokens) != 3:
-                    continue
-                if tokens[1] == self.CGROUPV1_BASE_CONTROLLER or tokens[1] == self.CGROUPV2_BASE_CONTROLLER:
-                    cgroup_controllers_paths[tokens[1]] = tokens[2]
-
-        # Retrieve the cgroup inode from "/sys/fs/cgroup + controller + cgroupNodePath"
-        for controller in [
-            self.CGROUPV1_BASE_CONTROLLER,
-            self.CGROUPV2_BASE_CONTROLLER,
-        ]:
-            if controller in cgroup_controllers_paths:
-                inode_path = os.path.join(
-                    self.CGROUP_MOUNT_PATH,
-                    controller,
-                    cgroup_controllers_paths[controller] if cgroup_controllers_paths[controller] != "/" else "",
-                )
-                inode = os.stat(inode_path).st_ino
-                # 0 is not a valid inode. 1 is a bad block inode and 2 is the root of a filesystem.
-                if inode > 2:
-                    return "in-{0}".format(inode)
-
-        return None
+        pass

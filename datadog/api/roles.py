@@ -53,11 +53,7 @@ class Roles(
         :param body: dict with "type": "permissions" and uuid of permission to assign
         :returns: Dictionary representing the API's JSON response
         """
-        params = {}  # type: Dict[str, Any]
-        path = "{resource_name}/{resource_id}/permissions".format(resource_name=cls._resource_name, resource_id=id)
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("POST", path, api_version, body, **params)
+        pass
 
     @classmethod
     def unassign_permission(cls, id, **body):
@@ -69,8 +65,4 @@ class Roles(
         :param body: dict with "type": "permissions" and uuid of permission to unassign
         :returns: Dictionary representing the API's JSON response
         """
-        params = {}  # type: Dict[str, Any]
-        path = "{resource_name}/{resource_id}/permissions".format(resource_name=cls._resource_name, resource_id=id)
-        api_version = getattr(cls, "_api_version", None)
-
-        return APIClient.submit("DELETE", path, api_version, body, **params)
+        pass

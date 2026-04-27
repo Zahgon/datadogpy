@@ -17,7 +17,7 @@ TAG_INVALID_CHARS_SUBS = "_"
 
 def pretty_json(obj):
     # type: (Any) -> str
-    return json.dumps(obj, sort_keys=True, indent=2)
+    pass
 
 
 def construct_url(host, api_version, path):
@@ -27,14 +27,12 @@ def construct_url(host, api_version, path):
 
 def construct_path(api_version, path):
     # type: (str, str) -> str
-    return "{}/{}".format(api_version.strip("/"), path.strip("/"))
+    pass
 
 
 def force_to_epoch_seconds(epoch_sec_or_dt):
     # type: (Union[float, int, datetime.datetime]) -> Union[float, int]
-    if isinstance(epoch_sec_or_dt, datetime.datetime):
-        return calendar.timegm(epoch_sec_or_dt.timetuple())
-    return epoch_sec_or_dt
+    pass
 
 
 @conditional_lru_cache

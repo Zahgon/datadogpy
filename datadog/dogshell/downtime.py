@@ -68,73 +68,29 @@ class DowntimeClient(object):
     @classmethod
     def _schedule_downtime(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Downtime.create(scope=args.scope, start=args.start, end=args.end, message=args.message)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _update_downtime(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Downtime.update(
-            args.downtime_id, scope=args.scope, start=args.start, end=args.end, message=args.message
-        )
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _cancel_downtime(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        res = api.Downtime.delete(args.downtime_id)
-        if res is not None:
-            report_warnings(res)
-            report_errors(res)
+        pass
 
     @classmethod
     def _show_downtime(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Downtime.get(args.downtime_id)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _show_all_downtime(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Downtime.get_all(current_only=args.current_only)
-        report_warnings(res)
-        report_errors(res)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
 
     @classmethod
     def _cancel_downtime_by_scope(cls, args):
         # type: (argparse.Namespace) -> None
-        api._timeout = args.timeout
-        format = args.format
-        res = api.Downtime.cancel_downtime_by_scope(scope=args.scope)
-        if format == "pretty":
-            print(pretty_json(res))
-        else:
-            print(json.dumps(res))
+        pass
